@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Motor Proteins and Cell Migration Interactive Activity</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fb;
+      color: #222;
+      margin: 0;
+      padding: 0;
+    }
+
+    .wrapper {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 28px 20px 40px;
+    }
+
+    h1, h2 {
+      text-align: center;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #555;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 14px;
+      padding: 20px;
+      margin-top: 24px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+
+    .top-info {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .field-wide {
+      width: 100%;
+    }
+
+    label {
+      font-weight: 600;
+    }
+
+    input, select, textarea {
+      padding: 10px 12px;
+      border: 1px solid #bbb;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-family: Arial, sans-serif;
+    }
+
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    img {
+      width: 100%;
+      max-width: 900px;
+      display: block;
+      margin: 16px auto;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      background: #fff;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .actions {
+      margin-top: 20px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    button {
+      border: none;
+      border-radius: 8px;
+      padding: 12px 18px;
+      font-size: 1rem;
+      cursor: pointer;
+      background: #1f6feb;
+      color: white;
+    }
+
+    button.secondary {
+      background: #6c757d;
+    }
+
+    button.print {
+      background: #198754;
+    }
+
+    .results {
+      margin-top: 18px;
+      line-height: 1.6;
+    }
+
+    .item {
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .full {
+      background: #e9f8ee;
+      border-left: 5px solid #2e9d51;
+    }
+
+    .partial {
+      background: #fff6dd;
+      border-left: 5px solid #d9a400;
+    }
+
+    .wrong {
+      background: #fdecec;
+      border-left: 5px solid #d93025;
+    }
+
+    .summary {
+      font-weight: bold;
+      font-size: 1.1rem;
+      margin-top: 18px;
+      text-align: center;
+    }
+
+    .certificate {
+      margin-top: 24px;
+      padding: 16px;
+      background: #fff;
+      border: 2px solid #1f6feb;
+      border-radius: 10px;
+      line-height: 1.7;
+    }
+
+    .small-note {
+      color: #555;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 900px) {
+      .top-info, .grid-2, .grid-4 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      body {
+        background: white;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .card {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <h1>Motor Proteins and Cell Migration Interactive Activity</h1>
+    <div class="subtitle">Myosin II cycle, cell migration, and kinesin–dynein comparison</div>
+
+    <div class="card">
+      <div class="top-info">
+        <div class="field">
+          <label for="studentName">Student name</label>
+          <input id="studentName" type="text">
+        </div>
+        <div class="field">
+          <label for="studentID">Student ID / Andrew ID</label>
+          <input id="studentID" type="text">
+        </div>
+      </div>
+      <div class="small-note">
+        Complete all sections, then click <strong>Grade Activity</strong>. You may print or screenshot your final result.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Part 1: Myosin II Cycle</h2>
+      <p>Use the image to identify the correct step at each stage of the cycle.</p>
+      <img src="myosin_cycle.png" alt="Myosin II cycle image">
+
+      <div class="grid-4">
+        <div class="field">
+          <label for="myosin1">Step 1</label>
+          <select id="myosin1">
+            <option value="">Select</option>
+            <option value="binding">ADP + Pi state -> actin binding</option>
+            <option value="power">Pi release -> power stroke</option>
+            <option value="release">ATP binding -> actin release</option>
+            <option value="cocking">ATP hydrolysis -> cocking</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="myosin2">Step 2</label>
+          <select id="myosin2">
+            <option value="">Select</option>
+            <option value="binding">ADP + Pi state -> actin binding</option>
+            <option value="power">Pi release -> power stroke</option>
+            <option value="release">ATP binding -> actin release</option>
+            <option value="cocking">ATP hydrolysis -> cocking</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="myosin3">Step 3</label>
+          <select id="myosin3">
+            <option value="">Select</option>
+            <option value="binding">ADP + Pi state -> actin binding</option>
+            <option value="power">Pi release -> power stroke</option>
+            <option value="release">ATP binding -> actin release</option>
+            <option value="cocking">ATP hydrolysis -> cocking</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="myosin4">Step 4</label>
+          <select id="myosin4">
+            <option value="">Select</option>
+            <option value="binding">ADP + Pi state -> actin binding</option>
+            <option value="power">Pi release -> power stroke</option>
+            <option value="release">ATP binding -> actin release</option>
+            <option value="cocking">ATP hydrolysis -> cocking</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="myosinExplain">Briefly explain how ATP controls the myosin cycle</label>
+        <textarea id="myosinExplain" placeholder="Write 2–4 sentences."></textarea>
+      </div>
+
+      <div id="myosinFeedback" class="results"></div>
+    </div>
+
+    <div class="card">
+      <h2>Part 2: Cell Migration</h2>
+      <p>Use the image to place the migration events in the correct order.</p>
+      <img src="cell_migration.png" alt="Cell migration image">
+
+      <div class="grid-4">
+        <div class="field">
+          <label for="mig1">Stage 1</label>
+          <select id="mig1">
+            <option value="">Select</option>
+            <option value="extension">Extension</option>
+            <option value="adhesion">Adhesion</option>
+            <option value="translocation">Translocation</option>
+            <option value="deadhesion">De-adhesion / recycling</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="mig2">Stage 2</label>
+          <select id="mig2">
+            <option value="">Select</option>
+            <option value="extension">Extension</option>
+            <option value="adhesion">Adhesion</option>
+            <option value="translocation">Translocation</option>
+            <option value="deadhesion">De-adhesion / recycling</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="mig3">Stage 3</label>
+          <select id="mig3">
+            <option value="">Select</option>
+            <option value="extension">Extension</option>
+            <option value="adhesion">Adhesion</option>
+            <option value="translocation">Translocation</option>
+            <option value="deadhesion">De-adhesion / recycling</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="mig4">Stage 4</label>
+          <select id="mig4">
+            <option value="">Select</option>
+            <option value="extension">Extension</option>
+            <option value="adhesion">Adhesion</option>
+            <option value="translocation">Translocation</option>
+            <option value="deadhesion">De-adhesion / recycling</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="migrationExplain">Why are focal adhesions assembled at the front and disassembled at the rear?</label>
+        <textarea id="migrationExplain" placeholder="Explain the role of traction and forward movement."></textarea>
+      </div>
+
+      <div id="migrationFeedback" class="results"></div>
+    </div>
+
+    <div class="card">
+      <h2>Part 3: Kinesin vs Dynein Reinforcement</h2>
+      <p>Use the image and your knowledge of microtubule polarity to classify each motor.</p>
+      <img src="kinesin_dynein.png" alt="Kinesin and dynein image">
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="kinesinDirection">Kinesin moves toward:</label>
+          <select id="kinesinDirection">
+            <option value="">Select</option>
+            <option value="plus">Microtubule + end</option>
+            <option value="minus">Microtubule - end</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="dyneinDirection">Dynein moves toward:</label>
+          <select id="dyneinDirection">
+            <option value="">Select</option>
+            <option value="plus">Microtubule + end</option>
+            <option value="minus">Microtubule - end</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="kinesinFunction">Kinesin generally transports cargo:</label>
+          <select id="kinesinFunction">
+            <option value="">Select</option>
+            <option value="outward">Toward the cell periphery</option>
+            <option value="inward">Toward the MTOC / cell center</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="dyneinFunction">Dynein generally transports cargo:</label>
+          <select id="dyneinFunction">
+            <option value="">Select</option>
+            <option value="outward">Toward the cell periphery</option>
+            <option value="inward">Toward the MTOC / cell center</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="motorCompare">Briefly compare kinesin and dynein</label>
+        <textarea id="motorCompare" placeholder="Mention directionality and intracellular transport roles."></textarea>
+      </div>
+
+      <div id="motorFeedback" class="results"></div>
+    </div>
+
+    <div class="card no-print">
+      <div class="actions">
+        <button onclick="gradeActivity()">Grade Activity</button>
+        <button class="print" onclick="window.print()">Print / Save PDF</button>
+        <button class="secondary" onclick="resetActivity()">Reset</button>
+      </div>
+    </div>
+
+    <div id="finalResults" class="card" style="display:none;"></div>
+    <div id="certificate" class="card certificate" style="display:none;"></div>
+  </div>
+
+  <script>
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function addFeedback(containerId, status, text) {
+      const container = document.getElementById(containerId);
+      const div = document.createElement("div");
+      div.className = "item " + status;
+      div.innerHTML = text;
+      container.appendChild(div);
+    }
+
+    function scoreShortText(text, keywords, minLength = 25) {
+      const clean = text.toLowerCase().trim();
+      if (clean.length < minLength) return 0;
+      let hits = 0;
+      keywords.forEach(k => {
+        if (clean.includes(k)) hits++;
+      });
+      if (hits >= Math.max(2, Math.ceil(keywords.length / 2))) return 1;
+      return 0.5;
+    }
+
+    function clearFeedback() {
+      ["myosinFeedback", "migrationFeedback", "motorFeedback"].forEach(id => {
+        document.getElementById(id).innerHTML = "";
+      });
+      document.getElementById("finalResults").style.display = "none";
+      document.getElementById("finalResults").innerHTML = "";
+      document.getElementById("certificate").style.display = "none";
+      document.getElementById("certificate").innerHTML = "";
+    }
+
+    function gradeActivity() {
+      clearFeedback();
+
+      const studentName = document.getElementById("studentName").value.trim();
+      const studentID = document.getElementById("studentID").value.trim();
+
+      if (!studentName) {
+        alert("Please enter the student name before grading.");
+        return;
+      }
+
+      let totalScore = 0;
+      let totalPossible = 0;
+
+      // Myosin
+      const myosinAnswers = [
+        document.getElementById("myosin1").value,
+        document.getElementById("myosin2").value,
+        document.getElementById("myosin3").value,
+        document.getElementById("myosin4").value
+      ];
+      const myosinCorrect = ["binding", "power", "release", "cocking"];
+
+      let myosinStepScore = 0;
+      myosinAnswers.forEach((ans, i) => {
+        if (ans === myosinCorrect[i]) myosinStepScore++;
+      });
+
+      totalScore += myosinStepScore;
+      totalPossible += 4;
+
+      if (myosinStepScore === 4) {
+        addFeedback("myosinFeedback", "full", "<strong>Myosin sequence:</strong> Correct.");
+      } else if (myosinStepScore >= 2) {
+        addFeedback("myosinFeedback", "partial", `<strong>Myosin sequence:</strong> Partially correct (${myosinStepScore}/4).`);
+      } else {
+        addFeedback("myosinFeedback", "wrong", `<strong>Myosin sequence:</strong> Needs review. Correct order is: ADP+Pi binding -> Pi release / power stroke -> ATP binding / release -> ATP hydrolysis / cocking.`);
+      }
+
+      const myosinExplain = document.getElementById("myosinExplain").value;
+      const myosinTextScore = scoreShortText(myosinExplain, ["atp", "release", "binding", "hydrolysis", "power stroke", "cocking"]);
+      totalScore += myosinTextScore;
+      totalPossible += 1;
+
+      if (myosinTextScore === 1) {
+        addFeedback("myosinFeedback", "full", "<strong>Myosin explanation:</strong> Good conceptual explanation.");
+      } else if (myosinTextScore === 0.5) {
+        addFeedback("myosinFeedback", "partial", "<strong>Myosin explanation:</strong> Some correct ideas are present, but more detail is needed.");
+      } else {
+        addFeedback("myosinFeedback", "wrong", "<strong>Myosin explanation:</strong> Too brief or missing key concepts.");
+      }
+
+      // Migration
+      const migAnswers = [
+        document.getElementById("mig1").value,
+        document.getElementById("mig2").value,
+        document.getElementById("mig3").value,
+        document.getElementById("mig4").value
+      ];
+      const migCorrect = ["extension", "adhesion", "translocation", "deadhesion"];
+
+      let migScore = 0;
+      migAnswers.forEach((ans, i) => {
+        if (ans === migCorrect[i]) migScore++;
+      });
+
+      totalScore += migScore;
+      totalPossible += 4;
+
+      if (migScore === 4) {
+        addFeedback("migrationFeedback", "full", "<strong>Migration order:</strong> Correct.");
+      } else if (migScore >= 2) {
+        addFeedback("migrationFeedback", "partial", `<strong>Migration order:</strong> Partially correct (${migScore}/4).`);
+      } else {
+        addFeedback("migrationFeedback", "wrong", "<strong>Migration order:</strong> Review the sequence: extension -> adhesion -> translocation -> de-adhesion.");
+      }
+
+      const migrationExplain = document.getElementById("migrationExplain").value;
+      const migrationTextScore = scoreShortText(migrationExplain, ["front", "rear", "traction", "adhesion", "movement", "focal"]);
+      totalScore += migrationTextScore;
+      totalPossible += 1;
+
+      if (migrationTextScore === 1) {
+        addFeedback("migrationFeedback", "full", "<strong>Migration explanation:</strong> Good conceptual explanation.");
+      } else if (migrationTextScore === 0.5) {
+        addFeedback("migrationFeedback", "partial", "<strong>Migration explanation:</strong> Some correct ideas are present, but more detail is needed.");
+      } else {
+        addFeedback("migrationFeedback", "wrong", "<strong>Migration explanation:</strong> Too brief or missing key concepts.");
+      }
+
+      // Kinesin dynein
+      let motorScore = 0;
+      if (document.getElementById("kinesinDirection").value === "plus") motorScore++;
+      if (document.getElementById("dyneinDirection").value === "minus") motorScore++;
+      if (document.getElementById("kinesinFunction").value === "outward") motorScore++;
+      if (document.getElementById("dyneinFunction").value === "inward") motorScore++;
+
+      totalScore += motorScore;
+      totalPossible += 4;
+
+      if (motorScore === 4) {
+        addFeedback("motorFeedback", "full", "<strong>Kinesin vs dynein classification:</strong> Correct.");
+      } else if (motorScore >= 2) {
+        addFeedback("motorFeedback", "partial", `<strong>Kinesin vs dynein classification:</strong> Partially correct (${motorScore}/4).`);
+      } else {
+        addFeedback("motorFeedback", "wrong", "<strong>Kinesin vs dynein classification:</strong> Review: kinesin moves to the + end and generally outward; dynein moves to the - end and generally inward toward the MTOC.");
+      }
+
+      const motorCompare = document.getElementById("motorCompare").value;
+      const motorTextScore = scoreShortText(motorCompare, ["plus", "minus", "mtoc", "transport", "cargo", "microtubule"]);
+      totalScore += motorTextScore;
+      totalPossible += 1;
+
+      if (motorTextScore === 1) {
+        addFeedback("motorFeedback", "full", "<strong>Comparison explanation:</strong> Good conceptual explanation.");
+      } else if (motorTextScore === 0.5) {
+        addFeedback("motorFeedback", "partial", "<strong>Comparison explanation:</strong> Some correct ideas are present, but more detail is needed.");
+      } else {
+        addFeedback("motorFeedback", "wrong", "<strong>Comparison explanation:</strong> Too brief or missing key concepts.");
+      }
+
+      const percent = ((totalScore / totalPossible) * 100).toFixed(1);
+
+      const finalResults = document.getElementById("finalResults");
+      finalResults.style.display = "block";
+      finalResults.innerHTML = `
+        <h2>Final Score</h2>
+        <div class="summary">Score: ${totalScore.toFixed(1)} / ${totalPossible} (${percent}%)</div>
+        <p><strong>Suggested interpretation:</strong> ${
+          percent >= 85 ? "Excellent understanding" :
+          percent >= 70 ? "Good understanding with some review needed" :
+          "More review recommended"
+        }</p>
+      `;
+
+      const cert = document.getElementById("certificate");
+      cert.style.display = "block";
+      cert.innerHTML = `
+        <h2 style="margin-top:0;">Activity Completion Record</h2>
+        <p><strong>Name:</strong> ${escapeHTML(studentName)}</p>
+        <p><strong>ID:</strong> ${escapeHTML(studentID || "Not entered")}</p>
+        <p><strong>Activity:</strong> Motor Proteins and Cell Migration Interactive Activity</p>
+        <p><strong>Score:</strong> ${totalScore.toFixed(1)} / ${totalPossible}</p>
+        <p><strong>Percentage:</strong> ${percent}%</p>
+        <p><strong>Date:</strong> ${new Date().toLocaleString()}</p>
+        <p><em>Please print, save as PDF, or take a screenshot of this record.</em></p>
+      `;
+    }
+
+    function resetActivity() {
+      document.querySelectorAll("input, select, textarea").forEach(el => el.value = "");
+      clearFeedback();
+    }
+  </script>
+</body>
+</html>
